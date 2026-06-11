@@ -1,0 +1,251 @@
+<div class="review-wrapper">
+  <div class="review-card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Leave a Review</h1>
+        <p>Your feedback means everything to us</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Name -->
+      <div class="field-group" [class.has-error]="submitted && f['name'].errors">
+        <label for="name" class="field-label">
+          <span class="label-text">Your Name</span>
+          <span class="label-required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 21V19C20 17.93 19.58 16.92 18.83 16.17C18.08 15.42 17.06 15 16 15H8C6.94 15 5.92 15.42 5.17 16.17C4.42 16.92 4 17.93 4 19V21"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+          </svg>
+          <input id="name" type="text" class="field-input" formControlName="name" placeholder="Jane Smith"
+            autocomplete="name" />
+        </div>
+        @if (submitted && f['name'].errors) {
+        <div class="error-message">
+          @if (f['name'].errors['required']) { Name is required. }
+          @else if (f['name'].errors['minlength']) { Name must be at least 2 characters. }
+          @else if (f['name'].errors['maxlength']) { Name must be 60 characters or fewer. }
+        </div>
+        }
+      </div>
+
+      <!-- Company -->
+      <div class="field-group">
+        <label for="company" class="field-label">
+          <span class="label-text">Company or Organization</span>
+        </label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14-11V9a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3m14 0h-.6c-.68.33-1.38.55-2.1.67M9.586 9.586l4.587-4.587m4.587,4.587l-4.587,4.587"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="company" type="text" class="field-input" formControlName="company" placeholder="Company Name"
+            autocomplete="organization" />
+        </div>
+      </div>
+
+      <!-- Star Rating -->
+      <div class="field-group" [class.has-error]="submitted && f['rating'].errors">
+        <label class="field-label">
+          <span class="label-text">Overall Rating</span>
+          <span class="label-required">*</span>
+        </label>
+        <div class="star-rating-container">
+          <div class="stars-row" (mouseleave)="clearHover()">
+            @for (star of stars; track star) {
+            <button type="button" class="star-btn" [class.active]="isStarActive(star)"
+              [class.hovered]="star <= hoveredStar" (mouseenter)="setHovered(star)" (click)="setRating(star)"
+              [attr.aria-label]="'Rate ' + star + ' out of 5 stars'">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+              </svg>
+            </button>
+            }
+          </div>
+          <span class="star-label" [class.has-value]="hoveredStar > 0 || currentRating > 0">
+            {{ getStarLabel() }}
+          </span>
+        </div>
+        @if (submitted && f['rating'].errors) {
+        <div class="error-message">Please select a star rating.</div>
+        }
+      </div>
+
+      <!-- Review Title -->
+      <div class="field-group" [class.has-error]="submitted && f['title'].errors">
+        <label for="title" class="field-label">
+          <span class="label-text">Review Title</span>
+          <span class="label-required">*</span>
+        </label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M11 4H4C3.45 4 3 4.45 3 5V20C3 20.55 3.45 21 4 21H19C19.55 21 20 20.55 20 20V13"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M18.5 2.5C19.33 2.5 20.5 3.5 20.5 3.5L12 13L9 14L10 11L18.5 2.5Z" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="title" type="text" class="field-input" formControlName="title"
+            placeholder="Summarize your experience" />
+        </div>
+        @if (submitted && f['title'].errors) {
+        <div class="error-message">
+          @if (f['title'].errors['required']) { A title is required. }
+          @else if (f['title'].errors['minlength']) { Title must be at least 4 characters. }
+          @else if (f['title'].errors['maxlength']) { Title must be 80 characters or fewer. }
+        </div>
+        }
+      </div>
+
+      <!-- Review Body -->
+      <div class="field-group" [class.has-error]="submitted && f['body'].errors">
+        <label for="body" class="field-label">
+          <span class="label-text">Your Review</span>
+          <span class="label-required">*</span>
+          <span class="char-count" [class.over-limit]="bodyLength > 1000">
+            {{ bodyLength }} / 1000
+          </span>
+        </label>
+        <textarea id="body" class="field-textarea" formControlName="body" rows="4"
+          placeholder="Tell us about your experience in detail…"></textarea>
+        @if (submitted && f['body'].errors) {
+        <div class="error-message">
+          @if (f['body'].errors['required']) { A review body is required. }
+          @else if (f['body'].errors['minlength']) { Review must be at least 20 characters. }
+          @else if (f['body'].errors['maxlength']) { Review must be 1000 characters or fewer. }
+        </div>
+        }
+      </div>
+
+      <!-- Image Upload -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-text">Photo</span>
+          <span class="label-optional">(optional · max {{ maxFileSizeMB }}MB)</span>
+        </label>
+
+        <!--
+          File input lives outside @if so the #fileInput ref is always in the DOM.
+          It is visually hidden via CSS; the drop zone and preview button trigger it.
+        -->
+        <input #fileInput type="file" class="file-input" accept="image/jpeg,image/png,image/webp,image/gif"
+          (change)="onFileSelected($event)" />
+
+        @if (!imagePreview) {
+        <!-- Drop zone -->
+        <div class="drop-zone" [class.drag-over]="isDragOver" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M21 15L16 10L5 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="drop-primary">Drop an image here</p>
+          <p class="drop-secondary">or <span class="drop-browse">browse files</span> · JPEG, PNG, WEBP, GIF</p>
+        </div>
+        } @else {
+        <!-- Preview -->
+        <div class="image-preview-wrapper">
+          <div class="image-preview-inner">
+            <img [src]="imagePreview" alt="Preview" class="image-preview" />
+            <div class="image-meta">
+              <div class="image-meta-info">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" />
+                  <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M21 15L16 10L5 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <p class="meta-filename">{{ imageFileName }}</p>
+                  <p class="meta-size">{{ imageFileSizeKB }} KB</p>
+                </div>
+              </div>
+              <button type="button" class="remove-image-btn" (click)="removeImage()" aria-label="Remove image">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+
+        @if (imageError) {
+        <div class="error-message">{{ imageError }}</div>
+        }
+      </div>
+
+      <!-- API error -->
+      @if (submitError) {
+      <div class="api-error">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        {{ submitError }}
+      </div>
+      }
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-reset" (click)="onReset()" [disabled]="submitting">Clear</button>
+        <button type="submit" class="btn-submit" [disabled]="submitting">
+          @if (submitting) {
+          <span class="btn-spinner">
+            <svg viewBox="0 0 24 24" fill="none" class="spinner-icon">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-dasharray="32"
+                stroke-dashoffset="12" />
+            </svg>
+          </span>
+          }
+          <span>{{ submitting ? 'Submitting…' : 'Submit Review' }}</span>
+          @if (!submitting) {
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          }
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Success overlay -->
+    @if (submitSuccess) {
+    <div class="success-overlay">
+      <div class="success-content">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M22 11.08V12C21.99 14.16 21.3 16.25 20.01 17.98C18.72 19.71 16.9 20.97 14.84 21.58C12.77 22.2 10.56 22.12 8.53 21.37C6.51 20.63 4.78 19.25 3.61 17.44C2.44 15.63 1.88 13.49 2.02 11.34C2.16 9.18 3 7.14 4.4 5.5C5.8 3.86 7.69 2.72 9.8 2.24C11.9 1.77 14.1 1.98 16.07 2.86"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h2>Thank you, {{ f['name'].value }}!</h2>
+        <p>Your review has been saved successfully.</p>
+        <button class="btn-another" (click)="onReset()">Write Another Review</button>
+      </div>
+    </div>
+    }
+
+  </div>
+</div>

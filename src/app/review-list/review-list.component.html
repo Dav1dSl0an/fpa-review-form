@@ -1,0 +1,186 @@
+<div class="rl-page">
+
+  <!-- Page header -->
+  <header class="rl-header">
+    <div class="rl-header-inner">
+      <div class="rl-eyebrow">Customer Reviews</div>
+      <h1 class="rl-title">What people are saying</h1>
+    </div>
+  </header>
+
+  <!-- Loading skeleton -->
+  @if (loading) {
+  <div class="rl-container">
+    <div class="rl-summary-skeleton skeleton-block"></div>
+    @for (n of [1,2,3]; track n) {
+    <div class="rl-card skeleton-card">
+      <div class="skeleton-block sk-title"></div>
+      <div class="skeleton-block sk-body"></div>
+      <div class="skeleton-block sk-body sk-short"></div>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- Error state -->
+  @else if (error) {
+  <div class="rl-container">
+    <div class="rl-error">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+        <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <p>{{ error }}</p>
+      <button class="btn-retry" (click)="loadReviews(currentPage)">Try again</button>
+    </div>
+  </div>
+  }
+
+  <!-- Empty state -->
+  @else if (!reviews.length) {
+  <div class="rl-container">
+    <div class="rl-empty">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <p>No reviews yet. Be the first to leave one.</p>
+    </div>
+  </div>
+  }
+
+  <!-- Reviews -->
+  @else {
+  <div class="rl-container">
+
+    <!-- Summary bar -->
+    <div class="rl-summary">
+      <div class="rl-avg-block">
+        <span class="rl-avg-number">{{ averageRating }}</span>
+        <div class="rl-avg-meta">
+          <div class="rl-avg-stars">
+            @for (s of starsArray(5); track s) {
+            <svg class="avg-star" [class.filled]="s <= +averageRating" viewBox="0 0 24 24">
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            }
+          </div>
+          <span class="rl-avg-label">{{ pagination?.total }} {{ pagination?.total === 1 ? 'review' : 'reviews' }}</span>
+        </div>
+      </div>
+      <div class="rl-distribution">
+        @for (row of ratingDistribution; track row.star) {
+        <div class="dist-row">
+          <span class="dist-label">{{ row.star }}</span>
+          <svg class="dist-star" viewBox="0 0 24 24">
+            <path
+              d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+          <div class="dist-bar-track">
+            <div class="dist-bar-fill" [style.width.%]="row.pct"></div>
+          </div>
+          <span class="dist-count">{{ row.count }}</span>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="rl-divider">
+      <span>{{ pagination?.total }} {{ pagination?.total === 1 ? 'Review' : 'Reviews' }}</span>
+    </div>
+
+    <!-- Review cards -->
+    <div class="rl-cards">
+      @for (review of reviews; track trackByReview($index, review)) {
+      <article class="rl-card" [class.is-expanded]="review.expanded">
+
+        <!-- Card header -->
+        <div class="card-top">
+          <div class="card-avatar" [class.has-photo]="review.image?.dataUri">
+            @if (review.image?.dataUri) {
+            <img [src]="review.image!.dataUri" [alt]="review.name" class="avatar-img" />
+            } @else {
+            {{ review.name.charAt(0).toUpperCase() }}
+            }
+          </div>
+          <div class="card-meta">
+            <span class="card-name">{{ review.name }}</span>
+            <span class="card-date">{{ review.createdAt | date:'MMM d, y' }}</span>
+          </div>
+          <div class="card-stars">
+            @for (s of starsArray(5); track s) {
+            <svg class="card-star" [class.filled]="s <= review.rating" viewBox="0 0 24 24">
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            }
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h2 class="card-title">{{ review.title }}</h2>
+
+        <!-- Body -->
+        <p class="card-body" [class.is-clamped]="!review.expanded">{{ review.body }}</p>
+
+        <!-- Image (lazy loaded on expand) -->
+        @if (review.expanded && review.image?.hasImage) {
+        <div class="card-image-wrap">
+          @if (review.imageLoading) {
+          <div class="card-image-skeleton skeleton-block"></div>
+          } @else if (review.imageError) {
+          <div class="card-image-error">Image unavailable</div>
+          } @else if (review.image?.dataUri) {
+          <img [src]="review.image!.dataUri" [alt]="'Photo from ' + review.name" class="card-image" />
+          }
+        </div>
+        }
+
+        <!-- Expand / collapse -->
+        <button class="card-expand-btn" (click)="toggleExpanded(review)" [attr.aria-expanded]="review.expanded">
+          @if (!review.expanded) {
+          <span>Read more</span>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          } @else {
+          <span>Show less</span>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          }
+        </button>
+
+      </article>
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (pagination && pagination.pages > 1) {
+    <div class="rl-pagination">
+      <button class="page-btn" [disabled]="currentPage === 1" (click)="loadReviews(currentPage - 1)">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        Previous
+      </button>
+      <span class="page-indicator">Page {{ currentPage }} of {{ pagination.pages }}</span>
+      <button class="page-btn" [disabled]="currentPage === pagination.pages" (click)="loadReviews(currentPage + 1)">
+        Next
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+    }
+
+  </div>
+  }
+
+</div>

@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+// ─── Tokens ───────────────────────────────────────────────────────────────────
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+
+$cream: #faf7f2;
+$ink: #1a1612;
+$ink-soft: #4a4540;
+$ink-faint: #9a948e;
+$gold: #c9933a;
+$gold-light: #e8b86d;
+$border: #e4ddd4;
+$error: #c0392b;
+$error-bg: #fdf0ef;
+$success: #2d7a4f;
+$shadow: rgba(26, 22, 18, 0.08);
+
+// ─── Wrapper ──────────────────────────────────────────────────────────────────
+.review-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: $cream;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(201, 147, 58, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(201, 147, 58, 0.05) 0%, transparent 50%);
+  font-family: $font-body;
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+.review-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid $border;
+  box-shadow:
+    0 1px 2px $shadow,
+    0 8px 24px rgba(26, 22, 18, 0.07),
+    0 32px 64px rgba(26, 22, 18, 0.05);
+  overflow: hidden;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 2.25rem 1.75rem;
+  background: linear-gradient(135deg, #1a1612 0%, #2c2520 100%);
+  border-bottom: 3px solid $gold;
+}
+
+.header-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: rgba(201, 147, 58, 0.15);
+  border: 1px solid rgba(201, 147, 58, 0.4);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $gold-light;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.header-text {
+  h1 {
+    font-family: $font-display;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.2rem;
+    letter-spacing: -0.02em;
+  }
+  p {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+  }
+}
+
+// ─── Form ─────────────────────────────────────────────────────────────────────
+form {
+  padding: 2rem 2.25rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+// ─── Field Group ──────────────────────────────────────────────────────────────
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &.has-error {
+    .field-input,
+    .field-textarea {
+      border-color: $error;
+      background: $error-bg;
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+        border-color: $error;
+      }
+    }
+  }
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: $ink-soft;
+}
+
+.label-text {
+  color: $ink-soft;
+}
+.label-required {
+  color: $gold;
+  font-size: 0.85rem;
+}
+.label-optional {
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: $ink-faint;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 0.2rem;
+}
+
+.char-count {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: $ink-faint;
+  text-transform: none;
+  letter-spacing: 0;
+  &.over-limit {
+    color: $error;
+    font-weight: 600;
+  }
+}
+
+// ─── Inputs ───────────────────────────────────────────────────────────────────
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: $ink-faint;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: $gold;
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.72rem 0.9rem 0.72rem 2.45rem;
+  font-family: $font-body;
+  font-size: 0.93rem;
+  color: $ink;
+  background: $cream;
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: $ink-faint;
+    font-style: italic;
+  }
+  &:focus {
+    border-color: $gold;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(201, 147, 58, 0.12);
+  }
+}
+
+.field-textarea {
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  font-family: $font-body;
+  font-size: 0.93rem;
+  color: $ink;
+  background: $cream;
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+  box-sizing: border-box;
+  line-height: 1.6;
+
+  &::placeholder {
+    color: $ink-faint;
+    font-style: italic;
+    font-size: 0.87rem;
+  }
+  &:focus {
+    border-color: $gold;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(201, 147, 58, 0.12);
+  }
+}
+
+// ─── Stars ────────────────────────────────────────────────────────────────────
+.star-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.95rem;
+  background: $cream;
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  transition: border-color 0.2s;
+  &:hover {
+    border-color: rgba(201, 147, 58, 0.5);
+  }
+}
+
+.stars-row {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 0.15rem;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  svg {
+    width: 27px;
+    height: 27px;
+    fill: #e0d9cf;
+    stroke: #c8bfb3;
+    stroke-width: 1.5px;
+    transition:
+      fill 0.15s,
+      stroke 0.15s;
+  }
+
+  &.active svg {
+    fill: $gold;
+    stroke: darken($gold, 8%);
+  }
+  &.hovered svg {
+    fill: $gold-light;
+    stroke: $gold;
+  }
+  &:hover {
+    transform: scale(1.2);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+  &:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 2px;
+  }
+}
+
+.star-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $ink-faint;
+  font-style: italic;
+  transition: color 0.2s;
+  &.has-value {
+    color: $gold;
+    font-style: normal;
+    font-weight: 600;
+  }
+}
+
+// ─── Image Upload ─────────────────────────────────────────────────────────────
+.file-input {
+  display: none;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.75rem 1rem;
+  background: $cream;
+  border: 1.5px dashed $border;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover,
+  &.drag-over {
+    border-color: $gold;
+    background: rgba(201, 147, 58, 0.04);
+
+    .drop-icon {
+      color: $gold;
+      transform: translateY(-2px);
+    }
+    .drop-browse {
+      color: darken($gold, 8%);
+    }
+  }
+}
+
+.drop-icon {
+  color: $ink-faint;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+  margin-bottom: 0.3rem;
+}
+
+.drop-primary {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $ink-soft;
+  margin: 0;
+}
+
+.drop-secondary {
+  font-size: 0.78rem;
+  color: $ink-faint;
+  margin: 0;
+}
+
+.drop-browse {
+  color: $gold;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+// ─── Image Preview ────────────────────────────────────────────────────────────
+.image-preview-wrapper {
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  overflow: hidden;
+  background: $cream;
+}
+
+.image-preview-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid $border;
+  background: #fff;
+}
+
+.image-meta-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+
+  svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: $ink-faint;
+  }
+}
+
+.meta-filename {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $ink;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.meta-size {
+  font-size: 0.74rem;
+  color: $ink-faint;
+  margin: 0;
+}
+
+.remove-image-btn {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 0.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $ink-faint;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    border-color: $error;
+    color: $error;
+    background: $error-bg;
+  }
+}
+
+// ─── Error / API error ────────────────────────────────────────────────────────
+.error-message {
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: $error;
+  padding-left: 0.15rem;
+  &::before {
+    content: '⚠ ';
+  }
+}
+
+.api-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  background: $error-bg;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: 10px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: $error;
+
+  svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+}
+
+.btn-reset {
+  background: none;
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  padding: 0.7rem 1.35rem;
+  font-family: $font-body;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: $ink-soft;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: $ink-soft;
+    color: $ink;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-submit {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #1a1612 0%, #2c2520 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem 1.55rem;
+  font-family: $font-body;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+  box-shadow: 0 2px 8px rgba(26, 22, 18, 0.25);
+  letter-spacing: 0.02em;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(26, 22, 18, 0.3);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.btn-spinner {
+  display: flex;
+  align-items: center;
+}
+
+.spinner-icon {
+  width: 16px;
+  height: 16px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ─── Success ──────────────────────────────────────────────────────────────────
+.success-overlay {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.35s ease-out;
+  border-radius: 20px;
+}
+
+.success-content {
+  text-align: center;
+  max-width: 340px;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #e6f4ec, #c8ead6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  color: $success;
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.success-content h2 {
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $ink;
+  margin: 0 0 0.5rem;
+}
+
+.success-content p {
+  color: $ink-faint;
+  font-size: 0.9rem;
+  margin: 0 0 1.75rem;
+  line-height: 1.5;
+}
+
+.btn-another {
+  background: none;
+  border: 1.5px solid $border;
+  border-radius: 10px;
+  padding: 0.65rem 1.5rem;
+  font-family: $font-body;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: $ink-soft;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 600px) {
+  .card-header {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+  form {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    .btn-reset,
+    .btn-submit {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  .meta-filename {
+    max-width: 160px;
+  }
+}
